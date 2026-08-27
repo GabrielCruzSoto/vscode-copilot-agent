@@ -1,6 +1,6 @@
 ---
 name: sdd-propose
-description: Propuesta estructurada de cambio (intención, alcance, enfoque). Fuente adaptada: internal/assets/skills/sdd-propose/SKILL.md.
+description: Propuesta estructurada de cambio con intención, alcance, enfoque y capacidades. Usar cuando el usuario quiere formalizar intención/alcance antes de escribir specs.
 ---
 
 # SDD Propose (declarativo)

@@ -1,6 +1,6 @@
 ---
 name: comment-writer
-description: Redacción de comentarios de colaboración claros y breves. Fuente: skills/comment-writer/SKILL.md.
+description: Redacción de comentarios de colaboración claros, breves y cálidos. Usar al redactar PR feedback, issue replies, reviews o mensajes async.
 ---
 
 # Comment Writer

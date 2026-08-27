@@ -31,34 +31,12 @@ list_source_skills() {
   done
 }
 
-# VS Code User prompts dir (global) per OS.
-# Respects XDG_CONFIG_HOME / APPDATA only when HOME is real user home.
-is_real_home() {
-  local home="$1"
-  local real
-  real="$(cd "$HOME" 2>/dev/null && pwd -P 2>/dev/null)" || return 1
-  [ "$(cd "$home" 2>/dev/null && pwd -P 2>/dev/null)" = "$real" ]
-}
-
-vscode_user_prompts_dir() {
-  local home_dir="$1"
-  local os
-  os="$(uname -s 2>/dev/null || echo Linux)"
-  case "$os" in
-    Darwin)
-      printf '%s' "$home_dir/Library/Application Support/Code/User/prompts"
-      ;;
-    *)
-      # Linux / others
-      if [ -n "${XDG_CONFIG_HOME:-}" ]; then
-        case "$XDG_CONFIG_HOME" in
-          /*) if is_real_home "$home_dir"; then printf '%s' "$XDG_CONFIG_HOME/Code/User/prompts"; return; fi ;;
-        esac
-      fi
-      printf '%s' "$home_dir/.config/Code/User/prompts"
-      ;;
-  esac
-}
+# Destinos canónicos según https://code.visualstudio.com/docs/agent-customization/custom-agents
+#   Workspace : .github/agents/*.agent.md
+#   User      : ~/.copilot/agents/*.agent.md
+# Skills según https://code.visualstudio.com/docs/agent-customization/agent-skills
+#   Workspace : .github/skills/<name>/SKILL.md
+#   User      : ~/.copilot/skills/<name>/SKILL.md
 
 backup_if_exists() {
   local dest="$1"
@@ -120,8 +98,8 @@ usage() {
 Uso: install.sh --scope <project|user> [opciones]
 
 Alcances:
-  --scope project   Instala en <project-dir>/.github/agents y .github/skills
-  --scope user      Instala en ~/.copilot/skills y prompts del usuario VS Code
+  --scope project   Instala en <project-dir>/.github/agents y <project-dir>/.github/skills
+  --scope user      Instala en ~/.copilot/agents y ~/.copilot/skills (disponible en todos los workspaces)
 
 Opciones:
   --project-dir PATH  Ruta del proyecto (solo con --scope project). Default: directorio actual.
@@ -244,9 +222,9 @@ else
   HOME_DIR="${HOME:-}"
   [ -n "$HOME_DIR" ] || die "HOME no está definido (necesario para --scope user)"
   HOME_DIR="$(cd "$HOME_DIR" && pwd -P 2>/dev/null || printf '%s' "$HOME_DIR")"
+  DEST_AGENT_DIR="$HOME_DIR/.copilot/agents"
   DEST_SKILLS_BASE="$HOME_DIR/.copilot/skills"
-  PROMPTS_DIR="$(vscode_user_prompts_dir "$HOME_DIR")"
-  DEST_AGENT_FILE="$PROMPTS_DIR/gentle-ai.instructions.md"
+  DEST_AGENT_FILE="$DEST_AGENT_DIR/gentle-orchestrator.agent.md"
 fi
 
 # ---------- uninstall ----------
@@ -297,7 +275,7 @@ do_uninstall() {
     done
   else
     info "Desinstalando alcance 'user' en: $HOME_DIR"
-    info "  prompts: $PROMPTS_DIR"
+    info "  agente:  $DEST_AGENT_FILE"
     info "  skills:  $DEST_SKILLS_BASE"
     if [ -e "$DEST_AGENT_FILE" ]; then
       if [ "$DRY_RUN" = "1" ]; then
@@ -326,13 +304,13 @@ do_uninstall() {
         info "  (no existe) $p"
       fi
     done
-    for mf in "$DEST_SKILLS_BASE/.gentle-orchestrator.manifest.md" "$PROMPTS_DIR/.gentle-orchestrator.manifest.md"; do
+    for mf in "$DEST_SKILLS_BASE/.gentle-orchestrator.manifest.md" "$DEST_AGENT_DIR/.gentle-orchestrator.manifest.md" "$HOME_DIR/.config/Code/User/prompts/gentle-ai.instructions.md" "$HOME_DIR/Library/Application Support/Code/User/prompts/gentle-ai.instructions.md"; do
       if [ -e "$mf" ]; then
         if [ "$DRY_RUN" = "1" ]; then
-          info "  [dry-run] eliminar: $mf"
+          info "  [dry-run] eliminar: $mf (legacy si existe)"
         else
           rm -f "$mf"
-          info "  eliminado: $mf"
+          info "  eliminado: $mf (legacy si existía)"
         fi
       fi
     done
@@ -363,9 +341,8 @@ do_install() {
     info "  skills -> $DEST_SKILLS_BASE/<skill>/SKILL.md"
   else
     info "  usuario: $HOME_DIR"
-    info "  agente (prompts) -> $DEST_AGENT_FILE"
-    info "  skills           -> $DEST_SKILLS_BASE/<skill>/SKILL.md"
-    info "  prompts dir      -> $PROMPTS_DIR"
+    info "  agente -> $DEST_AGENT_FILE"
+    info "  skills -> $DEST_SKILLS_BASE/<skill>/SKILL.md"
   fi
 
   # Validate we won't leave partial on failure: collect all sources first
@@ -413,9 +390,8 @@ do_install() {
       fi
     fi
   else
-    # For user scope, keep manifest next to skills for auditability, not in Code/User
     local mf_src2="$SCRIPT_DIR/manifest.md"
-    local mf_dst2="$DEST_SKILLS_BASE/.gentle-orchestrator.manifest.md"
+    local mf_dst2="$DEST_AGENT_DIR/.gentle-orchestrator.manifest.md"
     if [ -f "$mf_src2" ]; then
       if [ "$DRY_RUN" = "1" ]; then
         info "  [dry-run] manifiesto: $mf_dst2"

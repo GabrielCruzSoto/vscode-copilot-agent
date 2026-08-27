@@ -49,7 +49,7 @@
 |---|---|---|
 | `internal/assets/generic/sdd-orchestrator.md` | Instrucciones genéricas del orquestador | Base para `agents/gentle-orchestrator.agent.md`; eliminadas primitivas de delegación (`task()`, sub-agentes), tool calls, y contrato de Bloqueo con `gentle-ai review mode`. |
 | `internal/assets/claude/sdd-orchestrator.md` + `sdd-orchestrator-workflow.md` | Variantes Claude | Referencia secundaria para flujo SDD completo; no copiadas. |
-| `internal/agents/vscode/adapter.go` | Paths globales VS Code Copilot | Usado para resolver rutas de instalación: `GlobalConfigDir ~/.copilot`, `SystemPromptDir {vscodeUserDir}/prompts`, `SkillsDir ~/.copilot/skills`. Confirmadas y documentadas en README. |
+| `internal/agents/vscode/adapter.go` | Paths globales VS Code Copilot (legado) | Referencia inicial para `~/.copilot/skills`. Corregida a spec vigente [Custom agents](https://code.visualstudio.com/docs/agent-customization/custom-agents): workspace `.github/agents/*.agent.md`, user `~/.copilot/agents/*.agent.md`. Skills según [Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills): workspace `.github/skills/<name>/SKILL.md`, user `~/.copilot/skills/<name>/SKILL.md`. Documentadas en README e `install.sh`. |
 
 ## 2. Qué se incluye
 

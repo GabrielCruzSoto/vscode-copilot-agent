@@ -1,6 +1,6 @@
 ---
 name: sdd-verify
-description: Verificación independiente contra specs/diseño/tareas con evidencia aportada por el usuario. Fuente adaptada: internal/assets/skills/sdd-verify/SKILL.md.
+description: Verificación independiente contra specs/diseño/tareas con evidencia aportada por el usuario. Usar cuando el usuario pide verificar un cambio con tareas completas.
 ---
 
 # SDD Verify (declarativo)

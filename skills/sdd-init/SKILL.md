@@ -1,6 +1,6 @@
 ---
 name: sdd-init
-description: Inicialización declarativa de contexto SDD (stack, convenciones, capacidades de testing, modo) sin escritura automática de archivos ni Engram. Fuente adaptada: internal/assets/skills/sdd-init/SKILL.md.
+description: Inicialización declarativa de contexto SDD (stack, convenciones, capacidades de testing, modo) sin escritura automática. Usar cuando el usuario pide iniciar SDD, inicializar contexto o no existe contexto previo para un cambio.
 ---
 
 # SDD Init (declarativo)

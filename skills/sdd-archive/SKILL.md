@@ -1,6 +1,6 @@
 ---
 name: sdd-archive
-description: Cierre SDD con consolidación de delta specs y reporte de archivo, sin mover archivos automáticamente. Fuente adaptada: internal/assets/skills/sdd-archive/SKILL.md.
+description: Cierre SDD con consolidación de delta specs y reporte de archivo sin mover archivos automáticamente. Usar tras verify con veredicto PASS y tareas completas.
 ---
 
 # SDD Archive (declarativo)

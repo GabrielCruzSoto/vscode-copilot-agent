@@ -1,6 +1,6 @@
 ---
 name: sdd-explore
-description: Exploración declarativa de opciones técnicas antes de proponer un cambio. Fuente adaptada: internal/assets/skills/sdd-explore/SKILL.md.
+description: Exploración declarativa de opciones técnicas antes de proponer un cambio. Usar cuando el usuario quiere entender el problema, comparar enfoques o el cambio aún no tiene forma.
 ---
 
 # SDD Explore (declarativo)

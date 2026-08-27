@@ -1,6 +1,6 @@
 ---
 name: sdd-tasks
-description: Descomposición en tareas accionables con forecast de carga y estrategia de entrega. Fuente adaptada: internal/assets/skills/sdd-tasks/SKILL.md.
+description: Descomposición en tareas accionables con forecast de carga y estrategia de entrega. Usar con proposal/specs/design para generar plan ejecutable ordenado.
 ---
 
 # SDD Tasks (declarativo)

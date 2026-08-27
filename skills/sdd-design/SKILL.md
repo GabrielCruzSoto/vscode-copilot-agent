@@ -1,6 +1,6 @@
 ---
 name: sdd-design
-description: Diseño técnico (enfoque, decisiones, flujo, cambios por archivo). Fuente adaptada: internal/assets/skills/sdd-design/SKILL.md.
+description: Diseño técnico con enfoque, decisiones, flujo y cambios por archivo. Usar cuando hay proposal y specs y se necesita definir CÓMO se implementa.
 ---
 
 # SDD Design (declarativo)

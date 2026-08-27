@@ -1,6 +1,6 @@
 ---
 name: sdd-spec
-description: Delta specs con requisitos y escenarios verificables (Given/When/Then). Fuente adaptada: internal/assets/skills/sdd-spec/SKILL.md.
+description: Delta specs con requisitos y escenarios verificables (Given/When/Then). Usar tras propuesta aprobada cuando se necesitan requisitos que describan QUÉ cambia.
 ---
 
 # SDD Spec (declarativo)

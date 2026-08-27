@@ -1,6 +1,6 @@
 ---
 name: work-unit-commits
-description: Partición del trabajo en unidades entregables y revisables. Fuente: skills/work-unit-commits/SKILL.md (adaptada a modo sin terminal).
+description: Partición del trabajo en unidades entregables y revisables. Usar cuando se planifica implementación, se quiere partir el cambio en commits/PRs o el forecast marca riesgo de 400 líneas.
 ---
 
 # Work-Unit Commits (declarativo)

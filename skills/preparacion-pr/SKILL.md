@@ -1,6 +1,6 @@
 ---
 name: preparacion-pr
-description: Preparación declarativa de PRs revisables dentro del presupuesto 400 líneas y con trazabilidad a issue. Fusiona y adapta skills/branch-pr y skills/chained-pr a modo sin CLI.
+description: Preparación declarativa de PRs revisables dentro del presupuesto 400 líneas con trazabilidad a issue. Usar al preparar un PR o decidir cómo partir un cambio grande.
 ---
 
 # Preparación de PR (declarativo)

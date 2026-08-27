@@ -1,6 +1,6 @@
 ---
 name: cognitive-doc-design
-description: Diseño de documentos con baja carga cognitiva. Fuente: skills/cognitive-doc-design/SKILL.md.
+description: Diseño de documentos con baja carga cognitiva (respuesta primero, revelación progresiva, chunking). Usar al escribir o revisar docs que deben entenderse rápido.
 ---
 
 # Cognitive Doc Design

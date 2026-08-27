@@ -25,12 +25,12 @@ Un orquestador que guía conversaciones SDD completas (`init → explore → pro
 
 `install.sh` resuelve rutas con seguridad, no depende del directorio actual, y soporta dos alcances independientes.
 
-### Alcances
+### Alcances (según [Custom agents](https://code.visualstudio.com/docs/agent-customization/custom-agents) y [Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills))
 
 | Alcance | Dónde instala | Efecto |
 |---|---|---|
-| `--scope project` | `<project-dir>/.github/agents/` y `<project-dir>/.github/skills/` | Disponible solo en ese proyecto. Requiere `--project-dir PATH` o usa el directorio actual (lo muestra explícitamente). |
-| `--scope user` | `~/.copilot/skills/` + prompts del usuario VS Code (`~/.config/Code/User/prompts/` en Linux, `~/Library/Application Support/Code/User/prompts/` en macOS) | Disponible en cualquier proyecto del usuario. |
+| `--scope project` | `<project-dir>/.github/agents/gentle-orchestrator.agent.md` y `<project-dir>/.github/skills/<skill>/SKILL.md` | Disponible solo en ese proyecto. Requiere `--project-dir PATH` o usa el directorio actual (lo muestra explícitamente). |
+| `--scope user` | `~/.copilot/agents/gentle-orchestrator.agent.md` y `~/.copilot/skills/<skill>/SKILL.md` | Disponible en cualquier proyecto del usuario. |
 
 No mezcla alcances: cada instalación tiene su propio backup/manifiesto/estado y su `--uninstall` solo toca ese alcance.
 
@@ -71,15 +71,50 @@ No mezcla alcances: cada instalación tiene su propio backup/manifiesto/estado y
 ### Restaurar un backup
 
 ```bash
-# Ejemplo (ajusta timestamp)
+# Ejemplo proyecto (ajusta timestamp)
 cp .github/agents/gentle-orchestrator.agent.md.bak.20260827120000 .github/agents/gentle-orchestrator.agent.md
-# o para global:
+# Ejemplo global (agente):
+cp ~/.copilot/agents/gentle-orchestrator.agent.md.bak.20260827120000 ~/.copilot/agents/gentle-orchestrator.agent.md
+# Ejemplo global (skill):
 cp ~/.copilot/skills/gentle-orchestrator/SKILL.md.bak.20260827120000 ~/.copilot/skills/gentle-orchestrator/SKILL.md
 ```
 
 ### Precedencia proyecto vs usuario
 
-Si existen ambas, **la configuración de proyecto precede a la de usuario** para ese proyecto. Copilot resuelve `.github/agents/` y `.github/skills/` del workspace antes que `~/.copilot/skills/` y prompts globales. Mantener ambas es válido y útil: el proyecto fija la versión auditada; el usuario aporta default para repos sin instalación local.
+Si existen ambas, **la configuración de proyecto precede a la de usuario** para ese proyecto. VS Code resuelve `.github/agents/` y `.github/skills/` del workspace antes que `~/.copilot/agents/` y `~/.copilot/skills/`. Mantener ambas es válido y útil: el proyecto fija la versión auditada; el usuario aporta default para repos sin instalación local.
+
+### Instalación manual (sin `install.sh`)
+
+Si no querés ejecutar el script, copiá los archivos a las rutas canónicas de VS Code ([Custom agents](https://code.visualstudio.com/docs/agent-customization/custom-agents) y [Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills)). No requiere `sudo` ni red.
+
+**Proyecto (solo ese repo):**
+```bash
+# desde la raíz de este repo (vscode-copilot-agent/)
+mkdir -p /ruta/a/mi-proyecto/.github/agents
+cp agents/gentle-orchestrator.agent.md /ruta/a/mi-proyecto/.github/agents/
+
+mkdir -p /ruta/a/mi-proyecto/.github/skills
+cp -r skills/* /ruta/a/mi-proyecto/.github/skills/
+# verifica:
+ls /ruta/a/mi-proyecto/.github/agents/gentle-orchestrator.agent.md
+ls /ruta/a/mi-proyecto/.github/skills/gentle-orchestrator/SKILL.md
+```
+
+**Usuario (todos los proyectos):**
+```bash
+mkdir -p ~/.copilot/agents
+cp agents/gentle-orchestrator.agent.md ~/.copilot/agents/
+
+mkdir -p ~/.copilot/skills
+cp -r skills/* ~/.copilot/skills/
+# verifica:
+ls ~/.copilot/agents/gentle-orchestrator.agent.md
+ls ~/.copilot/skills/gentle-orchestrator/SKILL.md
+```
+
+**Desinstalación manual:** eliminá los mismos archivos (`rm -r .github/agents/gentle-orchestrator.agent.md .github/skills/gentle-orchestrator .github/skills/sdd-* ...` o `rm -r ~/.copilot/agents/gentle-orchestrator.agent.md ~/.copilot/skills/gentle-orchestrator ~/.copilot/skills/sdd-* ...`). Si hiciste backup manual, restaurá con `cp`.
+
+> Nota: `agents/` y `skills/` en este repo son la **fuente de distribución**. VS Code solo detecta `.github/agents/*.agent.md` y `.github/skills/*/SKILL.md` (proyecto) o `~/.copilot/agents` y `~/.copilot/skills` (usuario).
 
 ## Contenido del paquete
 

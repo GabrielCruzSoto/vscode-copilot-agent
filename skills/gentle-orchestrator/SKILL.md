@@ -1,6 +1,6 @@
 ---
 name: gentle-orchestrator
-description: Orquestación declarativa del ciclo SDD completo y del modo directo guiado sin herramientas. Define cómo coordinar las demás skills solo con contexto aportado en el chat.
+description: Orquestación declarativa del ciclo SDD completo y modo directo guiado sin herramientas. Usar cuando el usuario pide orquestar un cambio, duda entre SDD vs directo o necesita continuidad entre fases.
 ---
 
 # Gentle-Orquestator (skill)

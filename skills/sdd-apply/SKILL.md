@@ -1,6 +1,6 @@
 ---
 name: sdd-apply
-description: Guía de implementación incremental por unidades entregables sin ejecución automática. Fuente adaptada: internal/assets/skills/sdd-apply/SKILL.md.
+description: Guía de implementación incremental por unidades entregables sin ejecución automática. Usar cuando el usuario pide implementar tareas concretas y aporta spec/design.
 ---
 
 # SDD Apply (declarativo)

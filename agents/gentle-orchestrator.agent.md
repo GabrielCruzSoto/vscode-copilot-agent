@@ -1,6 +1,9 @@
 ---
 name: gentle-orchestrator
-description: Orquestador SDD declarativo sin herramientas para VS Code + GitHub Copilot Enterprise. Guía conversaciones SDD completas (init → explore → propose → spec → design → tasks → apply → verify → archive) usando solo contexto aportado por el usuario.
+description: Orquestador SDD declarativo sin herramientas para VS Code y GitHub Copilot. Guía ciclos SDD completos y modo directo guiado. Usar cuando el usuario pide orquestar un cambio, duda entre SDD vs directo o necesita continuidad entre fases SDD.
+argument-hint: Describe el cambio o pegá proposal/specs para continuar
+tools: []
+target: vscode
 ---
 
 # Gentle-Orquestator — Agente para VS Code + GitHub Copilot
